@@ -1,0 +1,23 @@
+# Use Node.js LTS as the base image
+FROM node:20-slim
+
+# Set the working directory
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies
+RUN npm install
+
+# Copy the rest of the application code
+COPY . .
+
+# Build the frontend
+RUN npm run build
+
+# Expose the port the app runs on
+EXPOSE 3000
+
+# Start the application using tsx (or you can compile to JS for better performance)
+CMD ["npx", "tsx", "server.ts"]
